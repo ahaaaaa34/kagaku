@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>化学 単元テスト① 対策</title>
+<meta name="description" content="2026/06/08 単元テスト① 物質の構成 演習PWA">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#21456e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="化学テスト①">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f1ea; --card:#fffefb; --ink:#26241f; --muted:#6f695c;
+  --line:#ddd6c7; --line2:#ece6da;
+  --accent:#21456e; --accent2:#2f608f;
+  --ok:#2e7d52; --ok-bg:#e7f3ea; --no:#bb3b2f; --no-bg:#fbeceb;
+  --key:#b23052;
+  --ui:'Zen Kaku Gothic New',-apple-system,'Hiragino Sans','Yu Gothic',sans-serif;
+  --serif:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);
+  background-image:radial-gradient(rgba(0,0,0,.018) 1px,transparent 1px);
+  background-size:4px 4px;
+  color:var(--ink); font-family:var(--serif);
+  -webkit-text-size-adjust:100%; line-height:1.75;
+}
+a{color:var(--accent2)}
+header.top{
+  position:sticky; top:0; z-index:30;
+  background:linear-gradient(180deg,#21456e,#1c3b5d);
+  color:#f3efe6; padding:env(safe-area-inset-top) 0 0;
+  box-shadow:0 2px 10px rgba(20,40,60,.22);
+}
+.top-inner{max-width:780px; margin:0 auto; padding:13px 16px 12px}
+.kicker{font-family:var(--ui); font-size:11px; letter-spacing:.18em; opacity:.78; margin:0 0 2px}
+.top h1{font-family:var(--ui); font-weight:700; font-size:19px; margin:0; letter-spacing:.02em}
+.top .sub{font-family:var(--ui); font-size:11.5px; opacity:.82; margin-top:3px}
+.scorebar{display:flex; align-items:center; gap:10px; margin-top:11px}
+.scorebar .track{flex:1; height:7px; border-radius:99px; background:rgba(255,255,255,.18); overflow:hidden}
+.scorebar .fill{height:100%; width:0; background:linear-gradient(90deg,#7fd0a3,#4fae7c); border-radius:99px; transition:width .4s ease}
+.scorebar .stat{font-family:var(--ui); font-size:12px; font-variant-numeric:tabular-nums; white-space:nowrap}
+.wrap{max-width:780px; margin:0 auto; padding:16px 14px 60px}
+.intro{font-family:var(--ui); font-size:13px; color:var(--muted); background:var(--card);
+  border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:16px; line-height:1.7}
+.intro b{color:var(--ink)}
+.toc{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:20px}
+.toc a{font-family:var(--ui); font-size:12px; text-decoration:none; color:var(--accent);
+  border:1px solid var(--line); background:var(--card); padding:5px 9px; border-radius:8px; transition:.15s}
+.toc a:hover{background:var(--accent); color:#fff; border-color:var(--accent)}
+.toc a .tn{font-weight:700; margin-right:4px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:16px;
+  margin:0 0 18px; overflow:hidden; box-shadow:0 1px 0 rgba(0,0,0,.02),0 6px 18px rgba(60,50,30,.04)}
+.chead{display:flex; align-items:center; gap:12px; padding:14px 16px 12px; border-bottom:1px solid var(--line2)}
+.pnum{flex:none; width:40px; height:40px; border-radius:11px; background:var(--accent); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-family:var(--ui); font-weight:700; font-size:17px}
+.pnum.ex{background:var(--key); font-size:11px; line-height:1.05; flex-direction:column; text-align:center}
+.ptitle{flex:1; min-width:0}
+.ptitle .t{font-family:var(--ui); font-weight:700; font-size:16px}
+.ptags{display:flex; gap:5px; margin-top:3px; flex-wrap:wrap}
+.tag{font-family:var(--ui); font-size:10.5px; padding:2px 7px; border-radius:6px; background:#eef1f5; color:var(--accent); border:1px solid #dbe3ec}
+.tag.think{background:#f5efe6; color:#9a6a1e; border-color:#e7d8bf}
+.cbody{padding:14px 16px 16px}
+.qtext{font-size:15.5px; margin:0 0 4px}
+.qtext p{margin:.5em 0}
+.qlist{margin:.4em 0; padding:0; list-style:none}
+.qlist li{display:flex; gap:7px; margin:.32em 0; align-items:baseline}
+.qlist li .mk{flex:none; color:var(--accent); font-family:var(--ui); font-weight:600; font-size:14px; min-width:1.8em}
+.optbank{font-family:var(--ui); font-size:13px; background:#f7f4ec; border:1px dashed var(--line);
+  border-radius:10px; padding:9px 12px; margin:10px 0 2px; color:#4a463c; line-height:1.7}
+.optbank .lbl{font-weight:700; color:var(--accent); margin-right:6px}
+.note{font-size:13px; color:var(--muted); font-family:var(--ui)}
+.nuc{display:inline-flex; flex-direction:column; align-items:flex-end; line-height:.92;
+  font-size:.6em; vertical-align:-0.05em; margin-right:.04em; font-family:var(--ui)}
+sub,sup{font-size:.7em}
+.fml{font-family:var(--serif); white-space:nowrap}
+.answer{margin-top:14px}
+.aq{font-family:var(--ui); font-weight:700; font-size:13px; color:var(--accent); margin:14px 0 7px}
+.aq:first-child{margin-top:2px}
+.rows{display:flex; flex-direction:column; gap:9px}
+.qrow{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.qlab{font-family:var(--ui); font-size:13.5px; min-width:30px; color:var(--ink); font-weight:600}
+.qlab.long{min-width:100%; font-weight:500; color:#46423a; line-height:1.55}
+.choices{display:flex; flex-wrap:wrap; gap:7px}
+.choice{font-family:var(--ui); font-size:14px; cursor:pointer; user-select:none;
+  border:1.5px solid var(--line); background:#fff; color:var(--ink);
+  padding:7px 12px; border-radius:9px; transition:.12s; line-height:1.3}
+.choice:hover{border-color:var(--accent2)}
+.choice.sel{background:var(--accent); border-color:var(--accent); color:#fff}
+.choice.correct{background:var(--ok-bg); border-color:var(--ok); color:var(--ok); font-weight:700; box-shadow:inset 0 0 0 1px var(--ok)}
+.choice.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no); text-decoration:line-through}
+.choice.sel.correct{background:var(--ok); color:#fff}
+.fields{display:flex; flex-direction:column; gap:9px}
+.field{display:flex; align-items:center; gap:9px; flex-wrap:wrap}
+.field label{font-family:var(--ui); font-size:13.5px; min-width:30px; font-weight:600; color:var(--ink)}
+.field label.wide{min-width:150px; font-weight:500; color:#46423a}
+.field input{font-family:var(--ui); font-size:15px; padding:7px 10px; border:1.5px solid var(--line);
+  border-radius:8px; background:#fff; color:var(--ink); width:130px; max-width:48vw}
+.field input:focus{outline:none; border-color:var(--accent2); box-shadow:0 0 0 3px rgba(47,96,143,.12)}
+.field input.ok{border-color:var(--ok); background:var(--ok-bg)}
+.field input.no{border-color:var(--no); background:var(--no-bg)}
+.field .sol-inline{font-family:var(--ui); font-size:12.5px; color:var(--ok); font-weight:700; white-space:nowrap}
+.field .unit{font-family:var(--ui); font-size:13px; color:var(--muted)}
+table.grid{border-collapse:collapse; font-family:var(--ui); font-size:13.5px; margin:2px 0}
+.tablewrap{overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%; margin:2px 0}
+table.grid th,table.grid td{border:1px solid var(--line); padding:6px 8px; text-align:center}
+table.grid th{background:#f3f0e8; font-weight:600; color:var(--accent)}
+table.grid td.rowh{background:#faf7f0; font-weight:600; color:var(--ink); text-align:left; white-space:nowrap}
+table.grid input{font-family:var(--ui); font-size:14px; width:90px; text-align:center; padding:5px 4px;
+  border:1.5px solid var(--line); border-radius:7px; background:#fff}
+table.grid input:focus{outline:none; border-color:var(--accent2); box-shadow:0 0 0 3px rgba(47,96,143,.12)}
+table.grid input.ok{border-color:var(--ok); background:var(--ok-bg)}
+table.grid input.no{border-color:var(--no); background:var(--no-bg)}
+table.grid .sol-inline{display:block; font-size:11px; color:var(--ok); font-weight:700; margin-top:2px}
+table.eg{border-collapse:collapse; font-family:var(--ui); font-size:12.5px; margin:8px 0 2px}
+table.eg th,table.eg td{border:1px solid var(--line); padding:5px 9px; text-align:center; min-width:30px}
+table.eg th{background:#f3f0e8; color:var(--accent); font-weight:600}
+table.eg td.p{background:#faf7f0; font-weight:600}
+.actions{display:flex; gap:9px; flex-wrap:wrap; margin-top:16px}
+button.act{font-family:var(--ui); font-weight:700; font-size:13.5px; cursor:pointer;
+  border:none; border-radius:10px; padding:10px 16px; transition:.15s}
+button.check{background:var(--accent); color:#fff}
+button.check:hover{background:#1a3a5e}
+button.reveal{background:#fff; color:var(--accent); border:1.5px solid var(--line)}
+button.reveal:hover{border-color:var(--accent)}
+button.reset{background:transparent; color:var(--muted); padding:10px 8px}
+button.reset:hover{color:var(--ink)}
+.result{font-family:var(--ui); font-weight:700; font-size:14.5px; margin-top:14px;
+  padding:10px 14px; border-radius:10px; display:flex; align-items:center; gap:8px}
+.result.win{background:var(--ok-bg); color:var(--ok)}
+.result.lose{background:var(--no-bg); color:var(--no)}
+.result.seen{background:#f1eee6; color:var(--muted)}
+.result .ic{font-size:17px}
+.solution{margin-top:14px; border-top:2px dashed var(--line); padding-top:14px}
+.sblock{margin-bottom:14px}
+.sblock:last-child{margin-bottom:0}
+.sh{font-family:var(--ui); font-weight:700; font-size:13px; color:var(--key);
+  letter-spacing:.04em; margin-bottom:6px; display:inline-block;
+  border-bottom:2px solid var(--key); padding-bottom:1px}
+.sh.exp{color:var(--accent); border-color:var(--accent)}
+.sbody{font-size:14.5px}
+.sbody p{margin:.45em 0}
+.sbody .ans-line{font-family:var(--ui); font-size:14.5px; line-height:1.9}
+.sbody .ans-line b{color:var(--key); font-weight:700}
+.checkbox{background:#f4f7fa; border:1px solid #dbe5ee; border-radius:10px; padding:11px 13px; margin-top:10px}
+.checkbox .ct{font-family:var(--ui); font-weight:700; font-size:12px; color:var(--accent); margin-bottom:5px; letter-spacing:.04em}
+.checkbox .cbody{font-size:13.5px; line-height:1.7}
+.diagrow{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:flex-end; margin:10px 0 2px; justify-content:center}
+.diag{display:flex; flex-direction:column; align-items:center; gap:2px}
+.diag .cap{font-family:var(--ui); font-size:12px; color:var(--ink); font-weight:600}
+svg.atom{display:block}
+svg.atom .orbit{fill:none; stroke:var(--line); stroke-width:1.2}
+svg.atom .nuc{fill:var(--accent)}
+svg.atom .el{fill:var(--ink)}
+svg.atom.key .nuc{fill:var(--key)}
+svg.atom.key .el{fill:var(--key)}
+svg.graph{display:block; background:#fff; border:1px solid var(--line2); border-radius:8px}
+svg.graph .ln{fill:none; stroke:var(--key); stroke-width:1.6}
+svg.graph .pt{fill:var(--key)}
+svg.graph .ax{stroke:var(--muted); stroke-width:1}
+svg.graph text{font-family:var(--ui); font-size:9px; fill:var(--muted)}
+.lewis{display:block; margin:2px auto}
+.lewis text{font-family:var(--serif); font-size:17px; fill:var(--ink)}
+.lewis circle{fill:var(--key)}
+pre.struct{font-family:'SFMono-Regular',Consolas,'Courier New',monospace; font-size:15px;
+  line-height:1.25; background:#fbf9f3; border:1px solid var(--line); border-radius:8px;
+  padding:9px 12px; margin:4px 0; display:inline-block; color:var(--ink); white-space:pre}
+.ptable-wrap{overflow-x:auto; margin:8px -2px 2px; padding-bottom:4px}
+svg.ptable{display:block}
+svg.ptable text{font-family:var(--ui); font-size:7px; fill:#3a352c}
+.ptlegend{display:flex; flex-wrap:wrap; gap:5px 11px; margin-top:8px; font-family:var(--ui); font-size:11.5px}
+.ptlegend span{display:inline-flex; align-items:center; gap:5px}
+.ptlegend i{width:13px; height:13px; border-radius:3px; border:1px solid rgba(0,0,0,.15); display:inline-block}
+footer{font-family:var(--ui); font-size:11.5px; color:var(--muted); text-align:center; padding:24px 16px 40px; line-height:1.7}
+.toTop{position:fixed; right:14px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:40;
+  width:46px; height:46px; border-radius:50%; border:none; background:var(--accent); color:#fff;
+  font-size:20px; cursor:pointer; box-shadow:0 4px 14px rgba(20,40,60,.3); opacity:0; pointer-events:none; transition:.25s}
+.toTop.show{opacity:.94; pointer-events:auto}
+@media (max-width:430px){ .field input{width:115px} .top h1{font-size:17px} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <p class="kicker">CHEMISTRY · UNIT TEST PREP</p>
+    <h1>化学 単元テスト① 対策</h1>
+    <div class="sub">2026/06/08 (月) ／ 物質の構成 ・ 物質と化学結合</div>
+    <div class="scorebar">
+      <div class="track"><div class="fill" id="fill"></div></div>
+      <div class="stat" id="stat">採点 0 / 0</div>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="intro">
+    PDFの問題をそのまま収録。<b>選んで・打ち込んで・分類して</b>解答し、「答え合わせ」で正誤と<b>解答・解説</b>を表示します。作図問題（電子式・構造式・電子配置）は「解答・解説」で図を確認できます。全 15 問。
+  </div>
+  <nav class="toc" id="toc"></nav>
+  <main id="app"></main>
+</div>
+<button class="toTop" id="toTop" aria-label="上へ">↑</button>
+<script>
+/* ===== helpers ===== */
+const CIRC='①②③④⑤⑥⑦⑧⑨⑩';
+const circ=n=>CIRC[n-1];
+function norm(s){
+  if(s==null) return '';
+  let t=String(s).trim();
+  const sub='₀₁₂₃₄₅₆₇₈₉', sup='⁰¹²³⁴⁵⁶⁷⁸⁹';
+  t=t.replace(/[Ａ-Ｚａ-ｚ０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));
+  t=t.replace(/[₀-₉]/g,c=>sub.indexOf(c)).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>sup.indexOf(c));
+  t=t.replace(/[⁺＋]/g,'+').replace(/[⁻−–－ｰ]/g,'-').replace(/＝/g,'=');
+  t=t.replace(/[（）]/g,m=>m==='（'?'(':')');
+  t=t.replace(/\s+/g,'');
+  return t.toLowerCase();
+}
+const eq=(v,acc)=>{const n=norm(v); return acc.some(a=>norm(a)===n);};
+const setEq=(a,b)=>{const A=new Set(a.map(String)),B=new Set(b.map(String));
+  if(A.size!==B.size)return false; for(const x of A) if(!B.has(x))return false; return true;};
+const E=(t,c,h)=>{const e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e;};
+function nuc(z,m,sym){return `<span class="nuc"><span>${m}</span><span>${z}</span></span>${sym}`;}
+
+function choiceGroup(options,opt={}){
+  const multi=!!opt.multi, max=opt.max||null;
+  const wrap=E('div','choices'); const sel=new Set(); const btns={};
+  options.forEach(o=>{
+    const b=E('button','choice',o.html); b.type='button';
+    b.onclick=()=>{
+      if(wrap.dataset.locked)return;
+      if(multi){
+        if(sel.has(o.v)){sel.delete(o.v); b.classList.remove('sel');}
+        else{ if(max && sel.size>=max) return; sel.add(o.v); b.classList.add('sel'); }
+      }else{
+        sel.clear(); Object.values(btns).forEach(x=>x.classList.remove('sel'));
+        sel.add(o.v); b.classList.add('sel');
+      }
+    };
+    btns[o.v]=b; wrap.appendChild(b);
+  });
+  return {
+    node:wrap, get:()=>[...sel],
+    lock:()=>{wrap.dataset.locked='1';},
+    clear:()=>{sel.clear(); Object.values(btns).forEach(b=>b.className='choice');},
+    reveal:(correct)=>{const cs=new Set(correct.map(String)); wrap.dataset.locked='1';
+      options.forEach(o=>{if(cs.has(String(o.v)))btns[o.v].classList.add('correct');});},
+    mark:(correct)=>{const cs=new Set(correct.map(String));
+      options.forEach(o=>{const b=btns[o.v];
+        if(cs.has(String(o.v))) b.classList.add('correct');
+        if(sel.has(o.v)&&!cs.has(String(o.v))) b.classList.add('wrong');});}
+  };
+}
+function rowChoices(subs,options,opt={}){
+  const wrap=E('div','rows'); const groups={};
+  subs.forEach(s=>{
+    const g=choiceGroup(options,opt);
+    if(s.long){
+      const box=E('div'); box.style.display='flex'; box.style.flexDirection='column'; box.style.gap='6px';
+      box.appendChild(E('div','qlab long',s.label)); box.appendChild(g.node); wrap.appendChild(box);
+    }else{
+      const row=E('div','qrow'); row.appendChild(E('div','qlab',s.label)); row.appendChild(g.node); wrap.appendChild(row);
+    }
+    groups[s.k]=g;
+  });
+  return {node:wrap, groups,
+    check:(ans)=>{let ok=true; for(const k in groups){const got=groups[k].get();
+      if(!setEq(got,ans[k])) ok=false; groups[k].mark(ans[k]); groups[k].lock();} return ok;},
+    reveal:(ans)=>{for(const k in groups){groups[k].reveal(ans[k]);groups[k].lock();}},
+    lock:()=>{for(const k in groups)groups[k].lock();},
+    clear:()=>{for(const k in groups)groups[k].clear();}};
+}
+function fields(specs){
+  const wrap=E('div','fields'); const inputs={};
+  specs.forEach(s=>{
+    const f=E('div','field');
+    const lab=document.createElement('label'); if(s.wide)lab.className='wide'; lab.innerHTML=s.label;
+    const inp=document.createElement('input'); inp.type='text'; inp.autocomplete='off';
+    inp.autocapitalize='off'; inp.spellcheck=false; if(s.ph)inp.placeholder=s.ph;
+    inputs[s.k]={inp,spec:s};
+    f.appendChild(lab); f.appendChild(inp);
+    if(s.unit) f.appendChild(E('span','unit',s.unit));
+    wrap.appendChild(f);
+  });
+  return {node:wrap,
+    check:()=>{let ok=true;
+      for(const k in inputs){const {inp,spec}=inputs[k]; const good=eq(inp.value,spec.accept);
+        inp.classList.add(good?'ok':'no'); inp.readOnly=true; if(!good){ok=false;
+          inp.after(E('span','sol-inline','▶ '+spec.show));}}
+      return ok;},
+    reveal:()=>{for(const k in inputs){const{inp,spec}=inputs[k];inp.value=spec.show;inp.classList.add('ok');inp.readOnly=true;}},
+    lock:()=>{for(const k in inputs)inputs[k].inp.readOnly=true;},
+    clear:()=>{for(const k in inputs){const {inp}=inputs[k]; inp.value=''; inp.readOnly=false; inp.className='';
+      const nx=inp.nextElementSibling; if(nx&&nx.classList.contains('sol-inline'))nx.remove();}}};
+}
+function tableInput(cfg){
+  const tbl=E('table','grid'); const inputs=[];
+  if(cfg.cols){
+    const tr=E('tr'); tr.appendChild(E('th',null,cfg.corner||''));
+    cfg.cols.forEach(c=>tr.appendChild(E('th',null,c))); tbl.appendChild(tr);
+  }
+  cfg.rows.forEach(r=>{
+    const tr=E('tr'); tr.appendChild(E('td','rowh',r.label));
+    r.cells.forEach(c=>{
+      const td=E('td'); const inp=document.createElement('input'); inp.type='text';
+      inp.autocomplete='off'; inp.spellcheck=false; if(c.ph)inp.placeholder=c.ph;
+      if(c.w)inp.style.width=c.w;
+      td.appendChild(inp); tr.appendChild(td); inputs.push({inp,c});
+    });
+    tbl.appendChild(tr);
+  });
+  const wrap=E('div','tablewrap'); wrap.appendChild(tbl);
+  return {node:wrap,
+    check:()=>{let ok=true; inputs.forEach(({inp,c})=>{const good=eq(inp.value,c.accept);
+      inp.classList.add(good?'ok':'no'); inp.readOnly=true; if(!good){ok=false;
+        inp.after(E('span','sol-inline',c.show));}}); return ok;},
+    reveal:()=>inputs.forEach(({inp,c})=>{inp.value=c.show;inp.classList.add('ok');inp.readOnly=true;}),
+    lock:()=>inputs.forEach(o=>o.inp.readOnly=true),
+    clear:()=>inputs.forEach(({inp})=>{inp.value=''; inp.readOnly=false; inp.className='';
+      const nx=inp.nextElementSibling; if(nx&&nx.classList.contains('sol-inline'))nx.remove();})};
+}
+function classifyGroup(items,cats){
+  const wrap=E('div','rows'); const groups={};
+  items.forEach(it=>{
+    const box=E('div'); box.style.display='flex'; box.style.flexDirection='column'; box.style.gap='5px';
+    box.appendChild(E('div','qlab long',it.label));
+    const g=choiceGroup(cats.map(c=>({v:c.v,html:c.label})),{});
+    box.appendChild(g.node); wrap.appendChild(box); groups[it.k]=g;
+  });
+  return {node:wrap,groups,
+    check:(ans)=>{let ok=true; for(const k in groups){const got=groups[k].get();
+      if(!setEq(got,[ans[k]]))ok=false; groups[k].mark([ans[k]]); groups[k].lock();} return ok;},
+    reveal:(ans)=>{for(const k in groups){groups[k].reveal([ans[k]]);groups[k].lock();}},
+    lock:()=>{for(const k in groups)groups[k].lock();},
+    clear:()=>{for(const k in groups)groups[k].clear();}};
+}
+
+/* ===== diagrams ===== */
+function shellSVG(shells,opt={}){
+  const size=opt.size||116, cx=size/2, cy=size/2, nR=10;
+  const radii=shells.map((_,i)=>nR+15+i*15);
+  let p=`<circle class="nuc" cx="${cx}" cy="${cy}" r="${nR}"/>`;
+  shells.forEach((cnt,i)=>{
+    const r=radii[i];
+    p+=`<circle class="orbit" cx="${cx}" cy="${cy}" r="${r}"/>`;
+    for(let k=0;k<cnt;k++){
+      const a=-Math.PI/2+2*Math.PI*k/cnt;
+      p+=`<circle class="el" cx="${(cx+r*Math.cos(a)).toFixed(1)}" cy="${(cy+r*Math.sin(a)).toFixed(1)}" r="2.9"/>`;
+    }
+  });
+  return `<svg class="atom${opt.key?' key':''}" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">${p}</svg>`;
+}
+function diagBox(svg,cap){return `<div class="diag">${svg}<div class="cap">${cap}</div></div>`;}
+function lineGraph(ys,label){
+  const W=176,H=118,pL=16,pR=8,pT=10,pB=20;
+  const ymin=Math.min(...ys),ymax=Math.max(...ys);
+  const X=i=>pL+(W-pL-pR)*((i)/(19));
+  const Y=v=>(H-pB)-(H-pB-pT)*((v-ymin)/((ymax-ymin)||1));
+  const pts=ys.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+  const dots=ys.map((v,i)=>`<circle class="pt" cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="1.7"/>`).join('');
+  return `<svg class="graph" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
+    <line class="ax" x1="${pL}" y1="${pT-2}" x2="${pL}" y2="${H-pB}"/>
+    <line class="ax" x1="${pL}" y1="${H-pB}" x2="${W-pR}" y2="${H-pB}"/>
+    <polyline class="ln" points="${pts}"/>${dots}
+    <text x="${pL-2}" y="${H-7}">1</text>
+    <text x="${W-pR-8}" y="${H-7}">20</text>
+    <text x="${W/2-16}" y="${H-7}">原子番号</text>
+    <text x="${pL+3}" y="${pT+8}" font-weight="700" fill="#26241f" font-size="11">${label}</text>
+  </svg>`;
+}
+function periodicTable(){
+  const cs=15,gap=1,ox=10,oy=8;
+  const colors={ア:'#8fb3d9',イ:'#e8a33d',ウ:'#f2cd6b',エ:'#cdb38b',オ:'#b0c4a0',カ:'#d99a9a',キ:'#9ed1b6',ク:'#b9a7d6'};
+  const nonmetal=new Set(['2-13','2-14','2-15','2-16','3-14','3-15','3-16','4-15','4-16','5-16']);
+  function reg(p,c){
+    if(p===1&&c===1)return 'ア';
+    if(c===18)return 'ク';
+    if(p===1)return null;
+    if(c===1)return 'イ';
+    if(c===2)return 'ウ';
+    if(c>=3&&c<=12)return p>=4?'エ':null;
+    if(c>=13&&c<=16)return nonmetal.has(p+'-'+c)?'カ':'オ';
+    if(c===17)return 'キ';
+    return null;
+  }
+  const exists=(p,c)=>{
+    if(p===1)return c===1||c===18;
+    if(p===2||p===3)return c===1||c===2||(c>=13&&c<=18);
+    return c>=1&&c<=18;
+  };
+  let cells='';
+  for(let p=1;p<=7;p++)for(let c=1;c<=18;c++){
+    if(!exists(p,c))continue; const r=reg(p,c); if(!r)continue;
+    const x=ox+(c-1)*(cs+gap), y=oy+(p-1)*(cs+gap);
+    cells+=`<rect x="${x}" y="${y}" width="${cs}" height="${cs}" rx="2" fill="${colors[r]}" stroke="#fff" stroke-width=".6"/>`;
+    cells+=`<text x="${x+cs/2}" y="${y+cs/2+2.6}" text-anchor="middle">${r}</text>`;
+  }
+  const W=ox*2+18*(cs+gap), H=oy*2+7*(cs+gap);
+  const svg=`<svg class="ptable" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${cells}</svg>`;
+  const names={ア:'水素',イ:'アルカリ金属',ウ:'アルカリ土類金属',エ:'遷移元素',オ:'典型金属元素の一部',カ:'典型非金属元素の一部',キ:'ハロゲン',ク:'貴ガス'};
+  let leg='<div class="ptlegend">';
+  for(const k of 'アイウエオカキク') leg+=`<span><i style="background:${colors[k]}"></i>(${k}) ${names[k]}</span>`;
+  leg+='</div>';
+  return `<div class="ptable-wrap">${svg}</div>${leg}`;
+}
+function dot(x,y){return `<circle cx="${x}" cy="${y}" r="2.4"/>`;}
+function sym(x,s){return `<text x="${x}" y="34" text-anchor="middle" dominant-baseline="middle">${s}</text>`;}
+const lewis={
+  F2:`<svg class="lewis" viewBox="0 0 204 64" width="204" height="64">
+    ${sym(78,'F')}${sym(126,'F')}${dot(102,28)}${dot(102,40)}
+    ${dot(58,28)}${dot(58,40)}${dot(70,17)}${dot(86,17)}${dot(70,51)}${dot(86,51)}
+    ${dot(146,28)}${dot(146,40)}${dot(118,17)}${dot(134,17)}${dot(118,51)}${dot(134,51)}</svg>`,
+  H2S:`<svg class="lewis" viewBox="0 0 220 64" width="220" height="64">
+    ${sym(70,'H')}${sym(110,'S')}${sym(150,'H')}${dot(90,28)}${dot(90,40)}${dot(130,28)}${dot(130,40)}
+    ${dot(102,15)}${dot(118,15)}${dot(102,53)}${dot(118,53)}</svg>`,
+  CO2:`<svg class="lewis" viewBox="0 0 264 64" width="264" height="64">
+    ${sym(78,'O')}${sym(132,'C')}${sym(186,'O')}
+    ${dot(100,26)}${dot(100,42)}${dot(108,26)}${dot(108,42)}${dot(156,26)}${dot(156,42)}${dot(164,26)}${dot(164,42)}
+    ${dot(66,18)}${dot(82,18)}${dot(66,50)}${dot(82,50)}${dot(182,18)}${dot(198,18)}${dot(182,50)}${dot(198,50)}</svg>`,
+  CH4:`<svg class="lewis" viewBox="0 0 220 70" width="220" height="70">
+    ${sym(110,'C')}<text x="110" y="13" text-anchor="middle">H</text>
+    <text x="110" y="63" text-anchor="middle">H</text>
+    <text x="64" y="38" text-anchor="middle">H</text><text x="156" y="38" text-anchor="middle">H</text>
+    ${dot(104,22)}${dot(116,22)}${dot(104,50)}${dot(116,50)}${dot(82,30)}${dot(82,42)}${dot(138,30)}${dot(138,42)}</svg>`,
+  C2H4:`<svg class="lewis" viewBox="0 0 240 78" width="240" height="78">
+    ${sym(100,'C')}${sym(160,'C')}
+    <text x="74" y="18" text-anchor="middle">H</text><text x="74" y="58" text-anchor="middle">H</text>
+    <text x="186" y="18" text-anchor="middle">H</text><text x="186" y="58" text-anchor="middle">H</text>
+    ${dot(126,27)}${dot(126,41)}${dot(134,27)}${dot(134,41)}
+    ${dot(84,24)}${dot(90,30)}${dot(84,44)}${dot(90,38)}${dot(176,24)}${dot(170,30)}${dot(176,44)}${dot(170,38)}</svg>`
+};
+
+/* ===== PROBLEMS ===== */
+const PROBLEMS=[
+{
+ num:'6', title:'混合物の分離', tags:['思考'], gradable:true,
+ q:()=>`<div class="qtext"><p>次の(1)〜(5)に関連する分離法を，下の①〜⑥から選べ。</p>
+   <ul class="qlist">
+   <li><span class="mk">(1)</span><span>少量の硫酸銅(Ⅱ)五水和物を含む硝酸カリウムから，硝酸カリウムの結晶だけを取り出す。</span></li>
+   <li><span class="mk">(2)</span><span>液体空気の温度を徐々に上げていき，窒素だけを気体として取り出す。</span></li>
+   <li><span class="mk">(3)</span><span>水性サインペンのインクをろ紙につけたのち，ろ紙の先端を水に浸し，インクに含まれる色素を分離する。</span></li>
+   <li><span class="mk">(4)</span><span>塩化銀の沈殿を含む水溶液から，塩化銀を取り出す。</span></li>
+   <li><span class="mk">(5)</span><span>茶葉に熱湯を加え，お茶に含まれる成分を湯に溶かし出す。</span></li></ul>
+   <div class="optbank"><span class="lbl">分離法</span>① ろ過　② 再結晶　③ クロマトグラフィー　④ 分留　⑤ 昇華法　⑥ 抽出</div></div>`,
+ build:(el)=>{
+   const opts=[1,2,3,4,5,6].map(n=>({v:n,html:circ(n)}));
+   const g=rowChoices([{k:'1',label:'(1)'},{k:'2',label:'(2)'},{k:'3',label:'(3)'},{k:'4',label:'(4)'},{k:'5',label:'(5)'}],opts);
+   el.appendChild(g.node);
+   return {check:()=>g.check({'1':[2],'2':[4],'3':[3],'4':[1],'5':[6]}), reveal:()=>g.reveal({'1':[2],'2':[4],'3':[3],'4':[1],'5':[6]}), lock:g.lock, clear:g.clear};
+ },
+ ans:()=>`<div class="ans-line">(1) <b>②</b>　(2) <b>④</b>　(3) <b>③</b>　(4) <b>①</b>　(5) <b>⑥</b></div>`,
+ exp:()=>`<div class="sbody">
+   <p>(1) 少量の熱水に溶かして冷却すると硝酸カリウムだけが析出し，少量の硫酸銅(Ⅱ)五水和物は溶液中に残る。温度による溶解度の差を利用するこの操作を<b>再結晶</b>という。</p>
+   <p>(2) 液体空気には窒素(沸点−196℃)と酸素(沸点−183℃)が含まれる。温度をゆっくり上げると窒素が先に気体になり分離できる。これを<b>分留(分別蒸留)</b>という。</p>
+   <p>(3) 水がろ紙を移動する間に，色素とろ紙との吸着力の差で色素が分離される。これを<b>クロマトグラフィー</b>(ろ紙の場合はペーパークロマトグラフィー)という。</p>
+   <p>(4) 沈殿(固体)を含む溶液は，ろ紙で沈殿と溶液に分けられる。これを<b>ろ過</b>という。</p>
+   <p>(5) 茶葉の成分のうち水に溶けやすいものを熱湯に溶かし出す操作を<b>抽出</b>という。</p></div>`
+},
+{
+ num:'7', title:'同素体', tags:['知識'], gradable:true,
+ q:()=>`<div class="qtext"><p>互いに同素体の関係にある組み合わせを，次のうちから <b>2 つ</b>選べ。</p>
+   <ul class="qlist">
+   <li><span class="mk">(ア)</span><span>ネオンとアルゴン</span></li>
+   <li><span class="mk">(イ)</span><span>一酸化炭素と二酸化炭素</span></li>
+   <li><span class="mk">(ウ)</span><span>黄リンと赤リン</span></li>
+   <li><span class="mk">(エ)</span><span>氷と水蒸気</span></li>
+   <li><span class="mk">(オ)</span><span>斜方硫黄と単斜硫黄</span></li>
+   <li><span class="mk">(カ)</span><span>鉛と亜鉛</span></li></ul></div>`,
+ build:(el)=>{
+   const opts=['ア','イ','ウ','エ','オ','カ'].map(v=>({v,html:'('+v+')'}));
+   const g=choiceGroup(opts,{multi:true,max:2});
+   el.appendChild(E('div','note','2つ選んでください'));
+   el.appendChild(g.node);
+   return {check:()=>{const ok=setEq(g.get(),['ウ','オ']); g.mark(['ウ','オ']); g.lock(); return ok;}, reveal:()=>g.reveal(['ウ','オ']), lock:g.lock, clear:g.clear};
+ },
+ ans:()=>`<div class="ans-line"><b>(ウ)，(オ)</b></div>`,
+ exp:()=>`<div class="sbody">
+   <p>(ア) ネオン Ne とアルゴン Ar はいずれも貴ガスの<b>異なる元素</b>なので同素体ではない。</p>
+   <p>(イ) CO と CO₂ は同じ元素(C・O)からなるが<b>化合物</b>であり，単体ではないので同素体ではない。</p>
+   <p>(エ) 氷と水蒸気はいずれも水 H₂O という同じ物質(化合物)であり，同素体ではない。</p>
+   <p>(カ) 鉛 Pb と亜鉛 Zn は名称が似ているだけで，異なる元素の単体である。</p>
+   <div class="checkbox"><div class="ct">Check!! 同素体</div>
+   <div class="cbody">同じ元素からできているが，性質の異なる単体どうし。<br>炭素 C，酸素 O，リン P，硫黄 S などに存在する。</div></div></div>`
+},
+{
+ num:'19', title:'同位体', tags:['思考'], gradable:true,
+ q:()=>`<div class="qtext"><p>天然の酸素原子には <span class="fml">${nuc(8,16,'O')}</span>，<span class="fml">${nuc(8,17,'O')}</span>，<span class="fml">${nuc(8,18,'O')}</span> がある。次の各問いに答えよ。</p></div>`,
+ build:(el)=>{
+   el.appendChild(E('div','aq','(1) これらの原子の関係を何というか。'));
+   const f1=fields([{k:'a',label:'',ph:'例: ○○体',accept:['同位体','アイソトープ','同位体(アイソトープ)'],show:'同位体（アイソトープ）'}]);
+   el.appendChild(f1.node);
+   el.appendChild(E('div','aq','(2) 陽子の数・中性子の数・電子の数をそれぞれ求めよ。'));
+   const t=tableInput({corner:'原子',cols:['陽子の数','中性子の数','電子の数'],rows:[
+     {label:'⁸O¹⁶',cells:[{accept:['8'],show:'8'},{accept:['8'],show:'8'},{accept:['8'],show:'8'}]},
+     {label:'⁸O¹⁷',cells:[{accept:['8'],show:'8'},{accept:['9'],show:'9'},{accept:['8'],show:'8'}]},
+     {label:'⁸O¹⁸',cells:[{accept:['8'],show:'8'},{accept:['10'],show:'10'},{accept:['8'],show:'8'}]} ]});
+   el.appendChild(t.node);
+   el.appendChild(E('div','aq','(3) 3 種類を組み合わせると，酸素分子 O₂ は何種類できるか。'));
+   const f3=fields([{k:'c',label:'',ph:'例: 6種類',accept:['6','6種類'],show:'6 種類'}]);
+   el.appendChild(f3.node);
+   return {check:()=>{const a=f1.check(),b=t.check(),c=f3.check(); return a&&b&&c;},
+     reveal:()=>{f1.reveal();t.reveal();f3.reveal();},
+     lock:()=>{f1.lock();t.lock();f3.lock();}, clear:()=>{f1.clear();t.clear();f3.clear();}};
+ },
+ ans:()=>`<div class="ans-line">(1) <b>同位体（アイソトープ）</b><br>
+   (2) ⁸O¹⁶ → 陽子 <b>8</b>・中性子 <b>8</b>・電子 <b>8</b>／⁸O¹⁷ → 陽子 <b>8</b>・中性子 <b>9</b>・電子 <b>8</b>／⁸O¹⁸ → 陽子 <b>8</b>・中性子 <b>10</b>・電子 <b>8</b><br>
+   (3) <b>6 種類</b></div>`,
+ exp:()=>`<div class="sbody">
+   <p>(1) 原子番号が同じで，質量数の異なる原子どうしを<b>同位体（アイソトープ）</b>という。</p>
+   <p>(2) 原子番号＝陽子の数（＝電子の数）。中性子の数＝質量数−原子番号。</p>
+   <p>(3) O₂ は酸素原子 2 個からなり，次の 6 種類が考えられる。<br>
+   <span class="fml">¹⁶O₂，¹⁶O¹⁷O，¹⁶O¹⁸O，¹⁷O₂，¹⁷O¹⁸O，¹⁸O₂</span></p></div>`
+},
+{
+ num:'22', title:'原子の電子配置', tags:['知識'], gradable:true,
+ q:()=>`<div class="qtext"><p>次の電子配置をもつ原子について，下の各問いに答えよ。</p>
+   <div class="diagrow">
+   ${diagBox(shellSVG([2,1]),'(ア)')}${diagBox(shellSVG([2,4]),'(イ)')}${diagBox(shellSVG([2,7]),'(ウ)')}${diagBox(shellSVG([2,8]),'(エ)')}${diagBox(shellSVG([2,8,2]),'(オ)')}</div>
+   <p>(1) (ア)〜(オ)の各原子の名称を記せ。また，各原子の価電子の数はいくらか。<br>
+   (2) (ウ)の原子の最外殻には，あと最大何個の電子を収容することができるか。<br>
+   (3) ⁸O および ₁₇Cl 原子について，その電子配置を図にならって示せ。</p></div>`,
+ build:(el)=>{
+   el.appendChild(E('div','aq','(1) 名称と価電子の数'));
+   const t=tableInput({corner:'',cols:['名称','価電子の数'],rows:[
+     {label:'(ア)',cells:[{accept:['リチウム','リチウム原子','Li'],ph:'名称',show:'リチウム'},{accept:['1'],show:'1'}]},
+     {label:'(イ)',cells:[{accept:['炭素','炭素原子','C'],ph:'名称',show:'炭素'},{accept:['4'],show:'4'}]},
+     {label:'(ウ)',cells:[{accept:['フッ素','フッ素原子','F'],ph:'名称',show:'フッ素'},{accept:['7'],show:'7'}]},
+     {label:'(エ)',cells:[{accept:['ネオン','ネオン原子','Ne'],ph:'名称',show:'ネオン'},{accept:['0'],show:'0'}]},
+     {label:'(オ)',cells:[{accept:['マグネシウム','マグネシウム原子','Mg'],ph:'名称',show:'マグネシウム'},{accept:['2'],show:'2'}]} ]});
+   el.appendChild(t.node);
+   el.appendChild(E('div','note','名称はカタカナ名（リチウム など）でOK'));
+   el.appendChild(E('div','aq','(2) (ウ)の最外殻に，あと最大何個収容できるか'));
+   const f=fields([{k:'a',label:'',ph:'例: 1個',accept:['1','1個'],show:'1 個'}]);
+   el.appendChild(f.node);
+   el.appendChild(E('div','note','(3) は「解答・解説」で電子配置の図を確認してください。'));
+   return {check:()=>{const a=t.check(),b=f.check(); return a&&b;},
+     reveal:()=>{t.reveal();f.reveal();},
+     lock:()=>{t.lock();f.lock();}, clear:()=>{t.clear();f.clear();}};
+ },
+ ans:()=>`<div class="ans-line">(1) (ア) リチウム，<b>1</b>／(イ) 炭素，<b>4</b>／(ウ) フッ素，<b>7</b>／(エ) ネオン，<b>0</b>／(オ) マグネシウム，<b>2</b><br>
+   (2) <b>1 個</b><br>(3) 下図（⁸O：K2 L6 ／ ₁₇Cl：K2 L8 M7）</div>
+   <div class="diagrow">${diagBox(shellSVG([2,6],{key:true}),'₈O')}${diagBox(shellSVG([2,8,7],{key:true,size:140}),'₁₇Cl')}</div>`,
+ exp:()=>`<div class="sbody">
+   <p>(1) 電子の数から原子を決める。(ア)は電子 3 → ₃Li。同様に(イ) ₆C，(ウ) ₉F，(エ) ₁₀Ne，(オ) ₁₂Mg。結合に関与する電子が価電子で，一般に貴ガスを除き最外殻電子が価電子となる。</p>
+   <p>(2) (ウ)の最外殻 L 殻には最大 8 個入るので，あと <b>1 個</b>収容できる。</p>
+   <p>(3) ⁸O は K2，L6。₁₇Cl は K2，L8，M7。これらを図に示せばよい。</p></div>`
+},
+{
+ num:'23', title:'イオンの生成', tags:['知識'], gradable:true,
+ q:()=>`<div class="qtext"><p>次の文中の(　)に適当な語句・数字を入れよ。</p>
+   <p>原子が電子を失うと(ア)イオン，電子を受け取ると(イ)イオンとなる。たとえば，ナトリウム原子 ₁₁Na は価電子を(ウ)個もち，それを失って(エ)価の(ア)イオンとなる。このイオンは貴ガスの(オ)と同じ電子配置である。一方，フッ素原子 ₉F は価電子を(カ)個もち，他から電子を(キ)個受け取って，(ク)価の(イ)イオンとなる。このイオンは貴ガスの(ケ)と同じ電子配置である。</p></div>`,
+ build:(el)=>{
+   const f=fields([
+     {k:'ア',label:'(ア)',accept:['陽','陽イオン'],show:'陽'},
+     {k:'イ',label:'(イ)',accept:['陰','陰イオン'],show:'陰'},
+     {k:'ウ',label:'(ウ)',accept:['1'],show:'1'},
+     {k:'エ',label:'(エ)',accept:['1'],show:'1'},
+     {k:'オ',label:'(オ)',accept:['ネオン','Ne'],show:'ネオン'},
+     {k:'カ',label:'(カ)',accept:['7'],show:'7'},
+     {k:'キ',label:'(キ)',accept:['1'],show:'1'},
+     {k:'ク',label:'(ク)',accept:['1'],show:'1'},
+     {k:'ケ',label:'(ケ)',accept:['ネオン','Ne'],show:'ネオン'} ]);
+   el.appendChild(f.node);
+   return {check:()=>f.check(), reveal:f.reveal, lock:f.lock, clear:f.clear};
+ },
+ ans:()=>`<div class="ans-line">(ア) <b>陽</b>　(イ) <b>陰</b>　(ウ) <b>1</b>　(エ) <b>1</b>　(オ) <b>ネオン</b>　(カ) <b>7</b>　(キ) <b>1</b>　(ク) <b>1</b>　(ケ) <b>ネオン</b></div>`,
+ exp:()=>`<div class="sbody">
+   <p>原子は電気的に中性で，電子を失うと陽イオン，受け取ると陰イオンになる。</p>
+   <p>₁₁Na の電子配置は (K2，L8，M1) で価電子 1 個。これを失って 1 価の陽イオン Na⁺ になりやすい。Na⁺ は貴ガス Ne と同じ電子配置 (K2，L8)。</p>
+   <p>₉F の電子配置は (K2，L7) で価電子 7 個。電子 1 個を受け取って 1 価の陰イオン F⁻ になりやすい。F⁻ も Ne と同じ電子配置となる。</p>
+   <div class="checkbox"><div class="ct">Check!! イオンの生成</div>
+   <div class="cbody">原子 →（電子を失う）→ 陽イオン（正の電荷）<br>原子 →（電子を受け取る）→ 陰イオン（負の電荷）<br>単原子イオンの電子配置は，原子番号が近い貴ガス原子の電子配置と同じになる。</div></div></div>`
+},
+{
+ num:'25', title:'多原子イオン', tags:['思考'], gradable:true,
+ q:()=>`<div class="qtext"><p>(ア)〜(ウ)の化学式，(エ)〜(ク)の名称を記せ。また，(イ)・(エ)の多原子イオンに含まれる電子の総数を求めよ。</p>
+   <ul class="qlist">
+   <li><span class="mk">(ア)</span><span>アンモニウムイオン</span></li>
+   <li><span class="mk">(イ)</span><span>オキソニウムイオン</span></li>
+   <li><span class="mk">(ウ)</span><span>水酸化物イオン</span></li>
+   <li><span class="mk">(エ)</span><span class="fml">NO₃⁻</span></li>
+   <li><span class="mk">(オ)</span><span class="fml">CH₃COO⁻</span></li>
+   <li><span class="mk">(カ)</span><span class="fml">CO₃²⁻</span></li>
+   <li><span class="mk">(キ)</span><span class="fml">SO₄²⁻</span></li>
+   <li><span class="mk">(ク)</span><span class="fml">PO₄³⁻</span></li></ul></div>`,
+ build:(el)=>{
+   el.appendChild(E('div','aq','(ア)〜(ウ) 化学式（例: NH4+ と入力）'));
+   const f1=fields([
+     {k:'ア',label:'(ア)',ph:'NH4+',accept:['NH4+'],show:'NH₄⁺'},
+     {k:'イ',label:'(イ)',ph:'H3O+',accept:['H3O+'],show:'H₃O⁺'},
+     {k:'ウ',label:'(ウ)',ph:'OH-',accept:['OH-'],show:'OH⁻'} ]);
+   el.appendChild(f1.node);
+   el.appendChild(E('div','aq','(エ)〜(ク) 名称'));
+   const f2=fields([
+     {k:'エ',label:'(エ)',accept:['硝酸イオン'],show:'硝酸イオン'},
+     {k:'オ',label:'(オ)',accept:['酢酸イオン'],show:'酢酸イオン'},
+     {k:'カ',label:'(カ)',accept:['炭酸イオン'],show:'炭酸イオン'},
+     {k:'キ',label:'(キ)',accept:['硫酸イオン'],show:'硫酸イオン'},
+     {k:'ク',label:'(ク)',accept:['リン酸イオン'],show:'リン酸イオン'} ]);
+   el.appendChild(f2.node);
+   el.appendChild(E('div','aq','電子の総数'));
+   const f3=fields([
+     {k:'i',label:'(イ)',unit:'個',accept:['10','10個'],show:'10 個'},
+     {k:'e',label:'(エ)',unit:'個',accept:['32','32個'],show:'32 個'} ]);
+   el.appendChild(f3.node);
+   return {check:()=>{const a=f1.check(),b=f2.check(),c=f3.check(); return a&&b&&c;},
+     reveal:()=>{f1.reveal();f2.reveal();f3.reveal();},
+     lock:()=>{f1.lock();f2.lock();f3.lock();}, clear:()=>{f1.clear();f2.clear();f3.clear();}};
+ },
+ ans:()=>`<div class="ans-line">(ア) <b>NH₄⁺</b>　(イ) <b>H₃O⁺</b>　(ウ) <b>OH⁻</b>　(エ) <b>硝酸イオン</b>　(オ) <b>酢酸イオン</b>　(カ) <b>炭酸イオン</b>　(キ) <b>硫酸イオン</b>　(ク) <b>リン酸イオン</b><br>
+   電子の総数：(イ) <b>10 個</b>　(エ) <b>32 個</b></div>`,
+ exp:()=>`<div class="sbody">
+   <p>原子 2 個以上からなるイオンを多原子イオンという。含まれる電子の総数は，各原子の電子の総和に，出入りした電子数を加減して求める。</p>
+   <p>(イ) H₃O⁺：(H の電子数)×3＋(O の電子数)−1 ＝ 1×3＋8−1 ＝ <b>10 個</b></p>
+   <p>(エ) NO₃⁻：(N の電子数)＋(O の電子数)×3＋1 ＝ 7＋8×3＋1 ＝ <b>32 個</b></p></div>`
+},
+{
+ num:'28', title:'元素の周期律', tags:['知識','グラフ'], gradable:true,
+ q:()=>`<div class="qtext"><p>次のグラフは，原子番号 1〜20 の元素の性質を表したものである。(ア)〜(ウ)に該当するものを選択群から選べ。</p>
+   <div class="diagrow">
+   ${diagBox(lineGraph([0.37,0.20,1.00,0.70,0.60,0.50,0.45,0.42,0.40,0.25,1.10,0.85,0.72,0.66,0.60,0.56,0.50,0.30,1.40,1.10],'(ア)'),'')}
+   ${diagBox(lineGraph([1,0,1,2,3,4,5,6,7,0,1,2,3,4,5,6,7,0,1,2],'(イ)'),'')}
+   ${diagBox(lineGraph([1.00,1.81,0.40,0.69,0.61,0.83,1.07,1.00,1.28,1.59,0.38,0.56,0.44,0.60,0.77,0.76,0.95,1.16,0.32,0.45],'(ウ)'),'')}</div>
+   <div class="optbank"><span class="lbl">選択群</span>① 電子の数　② 価電子の数　③ 原子半径　④ 第 1 イオン化エネルギー</div></div>`,
+ build:(el)=>{
+   const opts=[1,2,3,4].map(n=>({v:n,html:circ(n)}));
+   const g=rowChoices([{k:'ア',label:'(ア)'},{k:'イ',label:'(イ)'},{k:'ウ',label:'(ウ)'}],opts);
+   el.appendChild(g.node);
+   return {check:()=>g.check({'ア':[3],'イ':[2],'ウ':[4]}), reveal:()=>g.reveal({'ア':[3],'イ':[2],'ウ':[4]}), lock:g.lock, clear:g.clear};
+ },
+ ans:()=>`<div class="ans-line">(ア) <b>③</b>　(イ) <b>②</b>　(ウ) <b>④</b></div>`,
+ exp:()=>`<div class="sbody">
+   <p>(ア) 原子番号 3，11，19 のアルカリ金属で極大となり，番号が増すと徐々に小さくなる。これは <b>③ 原子半径</b>。</p>
+   <p>(イ) 原子番号 2，10，18 の貴ガスで最小，各周期内では規則的に増加する。これは <b>② 価電子の数</b>。</p>
+   <p>(ウ) 貴ガスで極大，アルカリ金属で極小となる。これは <b>④ 第 1 イオン化エネルギー</b>。</p>
+   <p>なお ① 電子の数は原子番号に比例して直線的に増えるため，周期性を示さない。</p></div>`
+},
+{
+ num:'29', title:'元素の周期表', tags:['知識'], gradable:true,
+ q:()=>`<div class="qtext"><p>元素の周期表の概略図を示す。(1)〜(7)の各元素群にあてはまる領域をすべて選び，(ア)〜(ク)の記号で示せ（領域は重複可）。</p>
+   ${periodicTable()}
+   <ul class="qlist" style="margin-top:10px">
+   <li><span class="mk">(1)</span>アルカリ金属</li><li><span class="mk">(2)</span>アルカリ土類金属</li>
+   <li><span class="mk">(3)</span>貴ガス</li><li><span class="mk">(4)</span>ハロゲン</li>
+   <li><span class="mk">(5)</span>遷移元素</li><li><span class="mk">(6)</span>金属元素</li>
+   <li><span class="mk">(7)</span>非金属元素</li></ul></div>`,
+ build:(el)=>{
+   const opts=['ア','イ','ウ','エ','オ','カ','キ','ク'].map(v=>({v,html:'('+v+')'}));
+   const g=rowChoices([
+     {k:'1',label:'(1)'},{k:'2',label:'(2)'},{k:'3',label:'(3)'},{k:'4',label:'(4)'},{k:'5',label:'(5)'},
+     {k:'6',label:'(6) 複数'},{k:'7',label:'(7) 複数'} ],opts,{multi:true});
+   el.appendChild(E('div','note','(6)(7) は複数選択'));
+   el.appendChild(g.node);
+   return {check:()=>g.check({
+     '1':['イ'],'2':['ウ'],'3':['ク'],'4':['キ'],'5':['エ'],
+     '6':['イ','ウ','エ','オ'],'7':['ア','カ','キ','ク']}),
+   reveal:()=>g.reveal({'1':['イ'],'2':['ウ'],'3':['ク'],'4':['キ'],'5':['エ'],'6':['イ','ウ','エ','オ'],'7':['ア','カ','キ','ク']}), lock:g.lock, clear:g.clear};
+ },
+ ans:()=>`<div class="ans-line">(1) <b>(イ)</b>　(2) <b>(ウ)</b>　(3) <b>(ク)</b>　(4) <b>(キ)</b>　(5) <b>(エ)</b><br>
+   (6) <b>(イ)，(ウ)，(エ)，(オ)</b>　(7) <b>(ア)，(カ)，(キ)，(ク)</b></div>`,
+ exp:()=>`<div class="sbody">
+   <p>各領域は次のとおり。(ア) 水素／(イ) アルカリ金属／(ウ) アルカリ土類金属／(エ) 遷移元素／(オ) 典型金属元素の一部／(カ) 典型非金属元素の一部／(キ) ハロゲン／(ク) 貴ガス。</p>
+   <p>(6) 金属元素は周期表の左下側に位置する。(7) 非金属元素は，水素を除き右上側に位置する。</p>
+   <div class="checkbox"><div class="ct">Check!! 族の名称</div>
+   <div class="cbody">1 族(H を除く)：アルカリ金属／2 族：アルカリ土類金属／17 族：ハロゲン／18 族：貴ガス</div></div></div>`
+},
+{
+ num:'発展2', title:'元素の周期表と性質', tags:['発展','思考'], ex:true, gradable:true,
+ q:()=>`<div class="qtext"><p>次の元素の周期表（a〜p は元素を示す）について，下の各問いに答えよ。</p>
+   <div class="tablewrap"><table class="eg">
+   <tr><th>族→<br>周期↓</th><th>1</th><th>2</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th></tr>
+   <tr><td class="p">2</td><td>a</td><td>b</td><td>c</td><td>d</td><td>e</td><td>f</td><td>g</td><td>h</td></tr>
+   <tr><td class="p">3</td><td>i</td><td>j</td><td>k</td><td>l</td><td>m</td><td>n</td><td>o</td><td>p</td></tr>
+   </table></div>
+   <p>(1) M 殻に価電子を 6 個もつ元素は何か。a〜p から選び，記号と元素記号を記せ。<br>
+   (2) 常温・常圧において，単体が気体として存在する元素は何種類か。<br>
+   (3) 第 1 イオン化エネルギーが最大の元素と最小の元素を，それぞれ a〜p から選び，記号と元素記号を記せ。</p></div>`,
+ build:(el)=>{
+   el.appendChild(E('div','aq','(1) M殻に価電子6個'));
+   const f1=fields([{k:'r',label:'記号',ph:'a〜p',accept:['n'],show:'n'},{k:'s',label:'元素記号',ph:'例: S',accept:['S'],show:'S'}]);
+   el.appendChild(f1.node);
+   el.appendChild(E('div','aq','(2) 常温・常圧で気体の単体は何種類'));
+   const f2=fields([{k:'n',label:'',unit:'種類',accept:['6','6種類'],show:'6 種類'}]);
+   el.appendChild(f2.node);
+   el.appendChild(E('div','aq','(3) 第1イオン化エネルギー'));
+   const f3=fields([
+     {k:'maxr',label:'最大・記号',accept:['h'],show:'h'},{k:'maxs',label:'元素記号',accept:['Ne'],show:'Ne'},
+     {k:'minr',label:'最小・記号',accept:['i'],show:'i'},{k:'mins',label:'元素記号',accept:['Na'],show:'Na'} ]);
+   el.appendChild(f3.node);
+   return {check:()=>{const a=f1.check(),b=f2.check(),c=f3.check(); return a&&b&&c;},
+     reveal:()=>{f1.reveal();f2.reveal();f3.reveal();},
+     lock:()=>{f1.lock();f2.lock();f3.lock();}, clear:()=>{f1.clear();f2.clear();f3.clear();}};
+ },
+ ans:()=>`<div class="ans-line">(1) <b>n（S）</b>　(2) <b>6 種類</b>　(3) 最大 <b>h（Ne）</b>，最小 <b>i（Na）</b></div>`,
+ exp:()=>`<div class="sbody">
+   <p>(1) M 殻(n＝3)に価電子をもつ原子は第 3 周期に属する。典型元素では価電子の数は族番号の 1 の位と同じ(18 族を除く)。よって第 3 周期・16 族の <b>n（S）</b>。</p>
+   <p>(2) 非金属元素の単体には常温・常圧で気体が多く，18 族の貴ガスはすべて気体。e の N₂，f の O₂・O₃，g の F₂，h の Ne，o の Cl₂，p の Ar の <b>6 種類</b>。</p>
+   <p>(3) 第 1 イオン化エネルギーは同一周期では右ほど，同族では上ほど大きい。最大は <b>h（Ne）</b>，最小は <b>i（Na）</b>。</p></div>`
+},
+{
+ num:'42', title:'分子の電子式', tags:['知識'], gradable:true,
+ q:()=>`<div class="qtext"><p>次の(ア)〜(オ)の各分子について，下の各問いに答えよ。</p>
+   <div class="optbank">(ア) F₂　(イ) H₂S　(ウ) CO₂　(エ) CH₄　(オ) C₂H₄</div>
+   <p>(1) 各分子を電子式で示せ。<br>
+   (2) 1 分子中に含まれる共有電子対および非共有電子対の数をそれぞれ求めよ（ない場合は 0）。</p></div>`,
+ build:(el)=>{
+   el.appendChild(E('div','note','(1) 電子式は「解答・解説」で図を確認してください。'));
+   el.appendChild(E('div','aq','(2) 共有電子対・非共有電子対の数'));
+   const t=tableInput({corner:'',cols:['(ア)','(イ)','(ウ)','(エ)','(オ)'],rows:[
+     {label:'共有電子対',cells:[{accept:['1'],w:'48px',show:'1'},{accept:['2'],w:'48px',show:'2'},{accept:['4'],w:'48px',show:'4'},{accept:['4'],w:'48px',show:'4'},{accept:['6'],w:'48px',show:'6'}]},
+     {label:'非共有電子対',cells:[{accept:['6'],w:'48px',show:'6'},{accept:['2'],w:'48px',show:'2'},{accept:['4'],w:'48px',show:'4'},{accept:['0'],w:'48px',show:'0'},{accept:['0'],w:'48px',show:'0'}]} ]});
+   el.appendChild(t.node);
+   return {check:()=>t.check(), reveal:t.reveal, lock:t.lock, clear:t.clear};
+ },
+ ans:()=>`<div class="ans-line">(1) 電子式（●＝価電子，対になっている点が電子対）</div>
+   <div class="diagrow">${diagBox(lewis.F2,'(ア) F₂')}${diagBox(lewis.H2S,'(イ) H₂S')}</div>
+   <div class="diagrow">${diagBox(lewis.CO2,'(ウ) CO₂')}${diagBox(lewis.CH4,'(エ) CH₄')}${diagBox(lewis.C2H4,'(オ) C₂H₄')}</div>
+   <div class="ans-line" style="margin-top:8px">(2) 共有電子対：(ア) <b>1</b>／(イ) <b>2</b>／(ウ) <b>4</b>／(エ) <b>4</b>／(オ) <b>6</b><br>
+   非共有電子対：(ア) <b>6</b>／(イ) <b>2</b>／(ウ) <b>4</b>／(エ) <b>0</b>／(オ) <b>0</b></div>`,
+ exp:()=>`<div class="sbody">
+   <p>(1) 原子が共有結合で分子をつくるとき，原子のもつ不対電子が互いに共有される。分子中の各原子の電子配置は貴ガス原子に似た配置になる（H のまわりに 2 個，それ以外は 8 個）。</p>
+   <p>(2) 電子を 4 個共有すると共有電子対は 2 組，6 個では 3 組になる。電子式から共有・非共有電子対の数を数える。</p></div>`
+},
+{
+ num:'43', title:'分子', tags:['思考'], gradable:true,
+ q:()=>`<div class="qtext"><p>次の(ア)〜(オ)の分子について，下の各問いに答えよ。</p>
+   <div class="optbank">(ア) 塩素 Cl₂　(イ) シアン化水素 HCN　(ウ) 二硫化炭素 CS₂　(エ) エチレン C₂H₄　(オ) エタン C₂H₆</div>
+   <p>(1) 各分子の構造式を記せ。<br>
+   (2) 単結合を最も多く含む分子を選び，(ア)〜(オ)の記号で記せ。<br>
+   (3) 二重結合を含む分子を 2 つ選び，(ア)〜(オ)の記号で記せ。<br>
+   (4) 三重結合を含む分子を 1 つ選び，(ア)〜(オ)の記号で記せ。</p></div>`,
+ build:(el)=>{
+   el.appendChild(E('div','note','(1) 構造式は「解答・解説」で図を確認してください。'));
+   const opts=['ア','イ','ウ','エ','オ'].map(v=>({v,html:'('+v+')'}));
+   el.appendChild(E('div','aq','(2) 単結合を最も多く含む分子（1つ）'));
+   const g2=choiceGroup(opts,{}); el.appendChild(g2.node);
+   el.appendChild(E('div','aq','(3) 二重結合を含む分子（2つ）'));
+   const g3=choiceGroup(opts,{multi:true,max:2}); el.appendChild(g3.node);
+   el.appendChild(E('div','aq','(4) 三重結合を含む分子（1つ）'));
+   const g4=choiceGroup(opts,{}); el.appendChild(g4.node);
+   return {check:()=>{
+     const o2=setEq(g2.get(),['オ']); g2.mark(['オ']); g2.lock();
+     const o3=setEq(g3.get(),['ウ','エ']); g3.mark(['ウ','エ']); g3.lock();
+     const o4=setEq(g4.get(),['イ']); g4.mark(['イ']); g4.lock();
+     return o2&&o3&&o4;},
+     reveal:()=>{g2.reveal(['オ']);g3.reveal(['ウ','エ']);g4.reveal(['イ']);},
+     lock:()=>{g2.lock();g3.lock();g4.lock();}, clear:()=>{g2.clear();g3.clear();g4.clear();}};
+ },
+ ans:()=>`<div class="ans-line">(1) 構造式</div>
+   <pre class="struct">(ア) Cl-Cl
+(イ) H-C≡N
+(ウ) S=C=S
+
+(エ) エチレン
+    H H
+    | |
+  H-C=C-H
+
+(オ) エタン
+    H H
+    | |
+  H-C-C-H
+    | |
+    H H</pre>
+   <div class="ans-line">(2) <b>(オ)</b>　(3) <b>(ウ)，(エ)</b>　(4) <b>(イ)</b></div>`,
+ exp:()=>`<div class="sbody">
+   <p>原子間の共有結合を線（価標）で表した式が構造式。線 1 本が単結合，2 本が二重結合，3 本が三重結合。各原子が受けもつ線の数を原子価といい，構造式は各原子の原子価を満たすように書く。</p>
+   <p>(2) 単結合が最も多いのは <b>(オ) エタン</b>。</p>
+   <p>(3) 二重結合を含むのは <b>(ウ) 二硫化炭素</b> と <b>(エ) エチレン</b>。</p>
+   <p>(4) 三重結合を含むのは <b>(イ) シアン化水素</b>。</p>
+   <div class="checkbox"><div class="ct">Check!! 原子価</div>
+   <div class="cbody">H−（1）／−C−（4）／−N−・N（3）／−O−・O（2）／F−・Cl−（1）。構造式は各原子の原子価を満たすように示される。</div></div></div>`
+},
+{
+ num:'45', title:'分子の形状', tags:['思考'], gradable:true,
+ q:()=>`<div class="qtext"><p>次の(ア)〜(カ)の分子の形状を下の①〜⑤から選び，番号で示せ。</p>
+   <ul class="qlist">
+   <li><span class="mk">(ア)</span>塩化水素 HCl</li><li><span class="mk">(イ)</span>二酸化炭素 CO₂</li>
+   <li><span class="mk">(ウ)</span>メタン CH₄</li><li><span class="mk">(エ)</span>水 H₂O</li>
+   <li><span class="mk">(オ)</span>アンモニア NH₃</li><li><span class="mk">(カ)</span>窒素 N₂</li></ul>
+   <div class="optbank">① 直線形　② 折れ線形(Ｖ字形)　③ 三角錐形　④ 正四面体形　⑤ 正八面体形</div></div>`,
+ build:(el)=>{
+   const opts=[1,2,3,4,5].map(n=>({v:n,html:circ(n)}));
+   const g=rowChoices([{k:'ア',label:'(ア)'},{k:'イ',label:'(イ)'},{k:'ウ',label:'(ウ)'},{k:'エ',label:'(エ)'},{k:'オ',label:'(オ)'},{k:'カ',label:'(カ)'}],opts);
+   el.appendChild(g.node);
+   return {check:()=>g.check({'ア':[1],'イ':[1],'ウ':[4],'エ':[2],'オ':[3],'カ':[1]}), reveal:()=>g.reveal({'ア':[1],'イ':[1],'ウ':[4],'エ':[2],'オ':[3],'カ':[1]}), lock:g.lock, clear:g.clear};
+ },
+ ans:()=>`<div class="ans-line">(ア) <b>①</b>　(イ) <b>①</b>　(ウ) <b>④</b>　(エ) <b>②</b>　(オ) <b>③</b>　(カ) <b>①</b></div>`,
+ exp:()=>`<div class="sbody">
+   <p>分子はそれぞれ固有の形状をもつ。おもな分子の形状は次のとおり。</p>
+   <p><b>直線形</b>：二酸化炭素 CO₂，アセチレン C₂H₂（＊水素 H₂ や塩化水素 HCl などの二原子分子はすべて直線形）<br>
+   <b>折れ線形</b>：水 H₂O，硫化水素 H₂S，オゾン O₃<br>
+   <b>三角錐形</b>：アンモニア NH₃，ホスフィン PH₃<br>
+   <b>正四面体形</b>：メタン CH₄，四塩化炭素 CCl₄，シラン SiH₄</p></div>`
+},
+{
+ num:'48', title:'分子の極性', tags:['思考'], gradable:true,
+ q:()=>`<div class="qtext"><p>次の文中の(　)に適当な語句を入れ，下の(問)に答えよ。</p>
+   <p>分子が極性分子になるか無極性分子になるかは，結合の極性と分子の形によって決まる。たとえばメタン分子 CH₄ の形は(ア)形であり，4 つの C−H 結合のそれぞれに極性があるが，互いに打ち消し合うため CH₄ は(イ)分子である。</p>
+   <p>(問) 次の①〜⑥の分子を極性分子・無極性分子に分類せよ（(　)内は分子の形状）。</p>
+   <ul class="qlist">
+   <li><span class="mk">①</span>フッ素 F₂（直線形）</li><li><span class="mk">②</span>フッ化水素 HF（直線形）</li>
+   <li><span class="mk">③</span>二酸化炭素 CO₂（直線形）</li><li><span class="mk">④</span>硫化水素 H₂S（折れ線形）</li>
+   <li><span class="mk">⑤</span>アンモニア NH₃（三角錐形）</li><li><span class="mk">⑥</span>塩化メチル CH₃Cl（四面体形）</li></ul></div>`,
+ build:(el)=>{
+   const f=fields([
+     {k:'ア',label:'(ア)',ph:'○○形',accept:['正四面体','正四面体形'],show:'正四面体'},
+     {k:'イ',label:'(イ)',accept:['無極性','無極性分子'],show:'無極性'} ]);
+   el.appendChild(f.node);
+   el.appendChild(E('div','aq','(問) 分類'));
+   const cats=[{v:'p',label:'極性分子'},{v:'n',label:'無極性分子'}];
+   const c=classifyGroup([
+     {k:'1',label:'① F₂（直線形）'},{k:'2',label:'② HF（直線形）'},{k:'3',label:'③ CO₂（直線形）'},
+     {k:'4',label:'④ H₂S（折れ線形）'},{k:'5',label:'⑤ NH₃（三角錐形）'},{k:'6',label:'⑥ CH₃Cl（四面体形）'} ],cats);
+   el.appendChild(c.node);
+   return {check:()=>{const a=f.check();
+     const b=c.check({'1':'n','2':'p','3':'n','4':'p','5':'p','6':'p'}); return a&&b;},
+     reveal:()=>{f.reveal();c.reveal({'1':'n','2':'p','3':'n','4':'p','5':'p','6':'p'});},
+     lock:()=>{f.lock();c.lock();}, clear:()=>{f.clear();c.clear();}};
+ },
+ ans:()=>`<div class="ans-line">(ア) <b>正四面体</b>　(イ) <b>無極性</b><br>
+   (問) ① <b>無極性分子</b>／② <b>極性分子</b>／③ <b>無極性分子</b>／④ <b>極性分子</b>／⑤ <b>極性分子</b>／⑥ <b>極性分子</b></div>`,
+ exp:()=>`<div class="sbody">
+   <p>分子全体で極性を示すかは，結合の極性と分子の形状から判断できる。CH₄ は 4 つの C−H 結合に極性があるが，正四面体形のため打ち消し合い，全体としては無極性分子になる。</p>
+   <p>二原子分子はすべて直線形で，同種の原子からなるものは無極性分子，異種の原子からなるものは極性分子。三原子分子以上は分子の形状から判断する（結合の極性を矢印で表し，合成して判断する）。</p></div>`
+},
+{
+ num:'54', title:'結晶の比較', tags:['思考'], gradable:true,
+ q:()=>`<div class="qtext"><p>結晶は (ア) イオン結晶，(イ) 分子結晶，(ウ) 共有結合の結晶，(エ) 金属結晶 に分類される。(ア)〜(エ)の結晶の性質を 1 つずつ，結晶の例を 2 つずつ下の選択肢から選べ。</p>
+   <div class="optbank"><span class="lbl">性質</span>① 引き延ばして細い線にできる　② 非常にかたく，融点が極めて高い　③ やわらかく，融点の低いものが多い　④ かたいが，割れやすい</div>
+   <div class="optbank"><span class="lbl">例</span>(a) 硝酸カリウム　(b) 銀　(c) ドライアイス　(d) ダイヤモンド　(e) ナフタレン　(f) ケイ素　(g) ナトリウム　(h) 炭酸カルシウム</div></div>`,
+ build:(el)=>{
+   const props=[1,2,3,4].map(n=>({v:n,html:circ(n)}));
+   const exs=['a','b','c','d','e','f','g','h'].map(v=>({v,html:'('+v+')'}));
+   const types=[{k:'ア',name:'(ア) イオン結晶'},{k:'イ',name:'(イ) 分子結晶'},{k:'ウ',name:'(ウ) 共有結合の結晶'},{k:'エ',name:'(エ) 金属結晶'}];
+   const pg={},eg={};
+   types.forEach(t=>{
+     el.appendChild(E('div','aq',t.name));
+     const p=choiceGroup(props,{}); const e=choiceGroup(exs,{multi:true,max:2});
+     const w1=E('div'); w1.appendChild(E('div','note','性質を1つ')); w1.appendChild(p.node);
+     const w2=E('div'); w2.style.marginTop='6px'; w2.appendChild(E('div','note','例を2つ')); w2.appendChild(e.node);
+     el.appendChild(w1); el.appendChild(w2); pg[t.k]=p; eg[t.k]=e;
+   });
+   const ansP={ア:[4],イ:[3],ウ:[2],エ:[1]}, ansE={ア:['a','h'],イ:['c','e'],ウ:['d','f'],エ:['b','g']};
+   return {check:()=>{let ok=true;
+     for(const k in pg){ if(!setEq(pg[k].get(),ansP[k]))ok=false; pg[k].mark(ansP[k]); pg[k].lock();
+       if(!setEq(eg[k].get(),ansE[k]))ok=false; eg[k].mark(ansE[k]); eg[k].lock(); } return ok;},
+     reveal:()=>{for(const k in pg){pg[k].reveal(ansP[k]);eg[k].reveal(ansE[k]);}},
+     lock:()=>{for(const k in pg){pg[k].lock();eg[k].lock();}}, clear:()=>{for(const k in pg){pg[k].clear();eg[k].clear();}}};
+ },
+ ans:()=>`<div class="ans-line">性質：(ア) <b>④</b>／(イ) <b>③</b>／(ウ) <b>②</b>／(エ) <b>①</b><br>
+   例：(ア) <b>(a)，(h)</b>／(イ) <b>(c)，(e)</b>／(ウ) <b>(d)，(f)</b>／(エ) <b>(b)，(g)</b></div>`,
+ exp:()=>`<div class="sbody">
+   <p>(ア) イオン結晶は陽イオンと陰イオンが結合。強い力でイオンがずれ，同符号どうしが反発して割れる → <b>④</b>。</p>
+   <p>(イ) 分子結晶は分子間力で結合し，やわらかく融点が低いものが多い → <b>③</b>。</p>
+   <p>(ウ) 共有結合の結晶はすべての原子が共有結合で結びつき，非常にかたく融点も極めて高い → <b>②</b>。</p>
+   <p>(エ) 金属結晶は金属結合で結びつき，強い力でも結合が保たれる（展性・延性）→ <b>①</b>。</p>
+   <p>化学式：(a) KNO₃（イオン）／(b) Ag（金属）／(c) CO₂（分子）／(d) C（共有結合）／(e) C₁₀H₈（分子）／(f) Si（共有結合）／(g) Na（金属）／(h) CaCO₃（イオン）。</p></div>`
+},
+{
+ num:'64', title:'イオン結晶', tags:['思考','論述'], gradable:true,
+ q:()=>`<div class="qtext"><p>ナトリウム Na の塩化物は塩化ナトリウム型，セシウム Cs の塩化物は塩化セシウム型の結晶構造をとる。次の各問いに答えよ。</p>
+   <p>(1) 塩化ナトリウムの結晶における Na⁺，Cl⁻ の配位数をそれぞれ記せ。<br>
+   (2) NaCl の単位格子に含まれる Na⁺，Cl⁻ の数をそれぞれ求めよ。<br>
+   (3) Na⁺，Cs⁺ のイオン半径をそれぞれ求めよ。ただし Cl⁻ のイオン半径は 0.167 nm，√3＝1.73 とする。</p>
+   <div class="note">（NaCl 単位格子の一辺 0.564 nm，CsCl 単位格子の一辺 0.412 nm）</div></div>`,
+ build:(el)=>{
+   el.appendChild(E('div','aq','(1) 配位数'));
+   const f1=fields([{k:'na',label:'Na⁺',accept:['6'],show:'6'},{k:'cl',label:'Cl⁻',accept:['6'],show:'6'}]);
+   el.appendChild(f1.node);
+   el.appendChild(E('div','aq','(2) 単位格子に含まれる数'));
+   const f2=fields([{k:'na',label:'Na⁺',unit:'個',accept:['4','4個'],show:'4 個'},{k:'cl',label:'Cl⁻',unit:'個',accept:['4','4個'],show:'4 個'}]);
+   el.appendChild(f2.node);
+   el.appendChild(E('div','aq','(3) イオン半径'));
+   const f3=fields([{k:'na',label:'Na⁺',unit:'nm',accept:['0.115','0.115nm'],show:'0.115 nm'},{k:'cs',label:'Cs⁺',unit:'nm',accept:['0.189','0.189nm'],show:'0.189 nm'}]);
+   el.appendChild(f3.node);
+   return {check:()=>{const a=f1.check(),b=f2.check(),c=f3.check(); return a&&b&&c;},
+     reveal:()=>{f1.reveal();f2.reveal();f3.reveal();},
+     lock:()=>{f1.lock();f2.lock();f3.lock();}, clear:()=>{f1.clear();f2.clear();f3.clear();}};
+ },
+ ans:()=>`<div class="ans-line">(1) Na⁺ ： <b>6</b>　Cl⁻ ： <b>6</b><br>
+   (2) Na⁺ ： <b>4 個</b>　Cl⁻ ： <b>4 個</b><br>
+   (3) Na⁺ ： <b>0.115 nm</b>　Cs⁺ ： <b>0.189 nm</b></div>`,
+ exp:()=>`<div class="sbody">
+   <p>(1) 1 つのイオンに隣接する他のイオンの数が配位数。NaCl では Na⁺ の前後・上下・左右に Cl⁻ があり 6。Cl⁻ も同様に 6。</p>
+   <p>(2) Na⁺ ： 1/4 個×12（辺）＋1 個（中心）＝ <b>4 個</b>。Cl⁻ ： 1/8 個×8（頂点）＋1/2 個×6（面）＝ <b>4 個</b>。</p>
+   <p>(3) Na⁺ の半径を x とすると，(0.167＋x)×2 ＝ 0.564 より x ＝ <b>0.115 nm</b>。<br>
+   Cs⁺ の半径を y とすると，CsCl 単位格子の対角線 √3×0.412 nm を用いて (0.167＋y)×2 ＝ √3×0.412 より y ＝ <b>0.189 nm</b>。</p></div>`
+}
+];
+
+/* ===== render engine ===== */
+const results={};
+const gradableTotal=PROBLEMS.filter(p=>p.gradable).length;
+function updateScore(){
+  let win=0; for(const k in results) if(results[k]==='win') win++;
+  document.getElementById('stat').textContent='採点 '+win+' / '+gradableTotal;
+  document.getElementById('fill').style.width=(gradableTotal? (win/gradableTotal*100):0)+'%';
+}
+function buildCard(p){
+  const card=E('div','card'); card.id='p-'+p.num;
+  const head=E('div','chead');
+  const pn=E('div','pnum'+(p.ex?' ex':''), p.ex?'発展<br>2':p.num);
+  const tt=E('div','ptitle');
+  tt.appendChild(E('div','t',p.title));
+  const tg=E('div','ptags');
+  p.tags.forEach(t=>{const isThink=(t==='思考'||t==='発展'); tg.appendChild(E('span','tag'+(isThink?' think':''),t));});
+  tt.appendChild(tg);
+  head.appendChild(pn); head.appendChild(tt); card.appendChild(head);
+  const body=E('div','cbody');
+  const qb=E('div'); qb.innerHTML=p.q(); body.appendChild(qb);
+  const ans=E('div','answer'); body.appendChild(ans);
+  const ctrl=p.build(ans);
+
+  const actions=E('div','actions');
+  const checkBtn=E('button','act check','答え合わせ'); checkBtn.type='button';
+  const revealBtn=E('button','act reveal','解答・解説を見る'); revealBtn.type='button';
+  const resetBtn=E('button','act reset','やり直す'); resetBtn.type='button'; resetBtn.style.display='none';
+  if(ctrl.check) actions.appendChild(checkBtn);
+  actions.appendChild(revealBtn); actions.appendChild(resetBtn);
+  body.appendChild(actions);
+
+  const result=E('div','result'); result.style.display='none'; body.appendChild(result);
+  const sol=E('div','solution'); sol.style.display='none';
+  const sa=E('div','sblock'); sa.appendChild(E('div','sh','《 解答 》')); const saB=E('div','sbody'); saB.innerHTML=p.ans(); sa.appendChild(saB);
+  const se=E('div','sblock'); se.appendChild(E('div','sh exp','《 解説 》')); const seB=E('div','sbody'); seB.innerHTML=p.exp(); se.appendChild(seB);
+  sol.appendChild(sa); sol.appendChild(se); body.appendChild(sol);
+  card.appendChild(body);
+
+  function showSol(){ sol.style.display='block'; }
+  function finish(){ checkBtn.disabled=true; revealBtn.disabled=true; checkBtn.style.opacity=.5; revealBtn.style.opacity=.5; resetBtn.style.display='inline-block'; }
+  checkBtn.onclick=()=>{
+    const ok=ctrl.check();
+    result.style.display='flex'; result.className='result '+(ok?'win':'lose');
+    result.innerHTML=ok?'<span class="ic">✓</span> 正解！':'<span class="ic">✕</span> 不正解 — 解答を確認しよう';
+    if(p.gradable) results[p.num]= ok?'win':'lose';
+    updateScore(); showSol(); finish();
+  };
+  revealBtn.onclick=()=>{
+    if(ctrl.reveal) ctrl.reveal(); else if(ctrl.lock) ctrl.lock();
+    result.style.display='flex'; result.className='result seen';
+    result.innerHTML='<span class="ic">👁</span> 解答を表示しました（採点なし）';
+    if(p.gradable && results[p.num]!=='win') results[p.num]='seen';
+    updateScore(); showSol(); finish();
+  };
+  resetBtn.onclick=()=>{
+    if(ctrl.clear) ctrl.clear();
+    sol.style.display='none'; result.style.display='none';
+    resetBtn.style.display='none'; checkBtn.disabled=false; revealBtn.disabled=false;
+    checkBtn.style.opacity=1; revealBtn.style.opacity=1;
+    if(p.gradable) results[p.num]=null; updateScore();
+  };
+  return card;
+}
+const appEl=document.getElementById('app');
+const tocEl=document.getElementById('toc');
+PROBLEMS.forEach(p=>{
+  appEl.appendChild(buildCard(p));
+  const a=document.createElement('a'); a.href='#p-'+p.num;
+  a.innerHTML='<span class="tn">'+(p.ex?'発展2':p.num)+'</span>'+p.title;
+  tocEl.appendChild(a);
+});
+updateScore();
+
+/* scroll to top */
+const toTop=document.getElementById('toTop');
+addEventListener('scroll',()=>{ toTop.classList.toggle('show', scrollY>600); },{passive:true});
+toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+/* service worker (PWA offline) */
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+<footer>
+  化学 単元テスト① 対策 — 物質の構成／物質と化学結合<br>
+  ホーム画面に追加するとオフラインでも使えます。
+</footer>
+</body>
+</html>
